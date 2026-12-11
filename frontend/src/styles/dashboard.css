@@ -1,0 +1,164 @@
+/* ===== Dashboard page ===== */
+
+.dashboard-page { display: flex; flex-direction: column; gap: 22px; }
+
+.dashboard-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 26px 28px;
+  border-radius: var(--radius-lg);
+  color: #fff;
+  background:
+    radial-gradient(500px 220px at 90% 0%, rgba(255, 255, 255, 0.22), transparent 70%),
+    var(--brand-gradient);
+  box-shadow: var(--shadow-glow);
+}
+
+.dashboard-hero h2 { font-size: 26px; font-weight: 800; }
+.dashboard-hero p { margin-top: 4px; color: rgba(255, 255, 255, 0.85); }
+.dashboard-hero .button-secondary { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.35); color: #fff; backdrop-filter: blur(6px); }
+.dashboard-hero .button-secondary:hover:not(:disabled) { background: rgba(255, 255, 255, 0.28); color: #fff; border-color: #fff; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  animation: fade-up 0.6s var(--ease) both;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s;
+}
+
+.stat-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+
+.stat-card-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  transition: transform 0.35s var(--ease);
+}
+
+.stat-card:hover .stat-card-icon { transform: rotate(-8deg) scale(1.1); }
+
+.stat-card-primary .stat-card-icon { color: var(--primary); background: var(--primary-soft); }
+.stat-card-success .stat-card-icon { color: var(--success); background: var(--success-soft); }
+.stat-card-warning .stat-card-icon { color: var(--warning); background: var(--warning-soft); }
+.stat-card-danger .stat-card-icon { color: var(--danger); background: var(--danger-soft); }
+.stat-card-info .stat-card-icon { color: var(--info); background: var(--info-soft); }
+.stat-card-violet .stat-card-icon { color: var(--accent); background: var(--violet-soft); }
+
+.stat-card-label { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+.stat-card-value { margin: 2px 0; font-size: 26px; font-weight: 800; }
+.stat-card-note { font-size: 12px; color: var(--text-faint); }
+
+.dashboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.dashboard-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Charts */
+.donut-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 18px; }
+.donut-chart { position: relative; }
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.donut-center strong { font-family: var(--font-heading); font-size: 26px; }
+.donut-center span { font-size: 12px; color: var(--text-muted); }
+
+.chart-legend { display: flex; flex-direction: column; gap: 9px; }
+.chart-legend li { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.legend-name { flex: 1; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.chart-tooltip {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  font-size: 12px;
+}
+
+.chart-tooltip p { color: var(--text-muted); }
+.chart-tooltip strong { font-size: 14px; }
+
+/* Mini lists */
+.mini-product-list { display: flex; flex-direction: column; gap: 4px; }
+
+.mini-product-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  margin: 0 -8px;
+  border-radius: 12px;
+  transition: background-color 0.2s, transform 0.25s var(--ease);
+}
+
+.mini-product-item:hover { background: var(--surface-hover); transform: translateX(4px); }
+.mini-product-item img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; background: var(--surface-hover); flex-shrink: 0; }
+.mini-product-fallback { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; color: var(--text-faint); background: var(--surface-hover); }
+.mini-product-text { flex: 1; min-width: 0; }
+.mini-product-text p { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-product-text span { font-size: 12px; color: var(--text-muted); text-transform: capitalize; }
+.mini-product-price { font-size: 14px; }
+
+.activity-list { display: flex; flex-direction: column; }
+
+.activity-item {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding-bottom: 16px;
+}
+
+.activity-item:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 14px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+
+.activity-dot { width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 4px var(--primary-soft); flex-shrink: 0; }
+.activity-item p { font-size: 14px; }
+.activity-item small { font-size: 12px; color: var(--text-faint); }
+
+.dashboard-footnote { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12.5px; color: var(--text-faint); }
+
+@media (max-width: 1280px) {
+  .dashboard-grid-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1100px) {
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .dashboard-grid-three { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .stat-grid { grid-template-columns: 1fr; gap: 12px; }
+  .donut-layout { grid-template-columns: 1fr; }
+  .dashboard-hero { padding: 20px; }
+  .dashboard-hero h2 { font-size: 21px; }
+  .panel-card { padding: 18px; }
+}

@@ -1,0 +1,99 @@
+/* ===== Design tokens =====
+   The light theme is the default. Setting <html data-theme="dark"> overrides the variables below. */
+:root {
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+
+  --bg: #f4f5fb;
+  --surface: #ffffff;
+  --surface-2: #f8f9fd;
+  --surface-hover: #f0f1fa;
+  --border: #e5e7f2;
+  --border-strong: #d3d6e8;
+
+  --text: #161a33;
+  --text-muted: #6b7194;
+  --text-faint: #9aa0c0;
+
+  --primary: #6366f1;
+  --primary-strong: #4f46e5;
+  --primary-soft: #eef0ff;
+  --accent: #a855f7;
+  --brand-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #a855f7 100%);
+
+  --success: #10b981;
+  --success-soft: #e3f8f0;
+  --warning: #f59e0b;
+  --warning-soft: #fef3dc;
+  --danger: #ef4444;
+  --danger-soft: #fde8e8;
+  --info: #0ea5e9;
+  --info-soft: #e0f3fd;
+  --violet-soft: #f1e8fe;
+
+  --chart-1: #6366f1;
+  --chart-2: #0ea5e9;
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-5: #ec4899;
+  --chart-6: #8b5cf6;
+  --chart-muted: #b4b9d6;
+
+  --shadow-sm: 0 1px 2px rgba(22, 26, 51, 0.05);
+  --shadow-md: 0 6px 20px rgba(22, 26, 51, 0.07);
+  --shadow-lg: 0 18px 48px rgba(22, 26, 51, 0.14);
+  --shadow-glow: 0 8px 24px rgba(99, 102, 241, 0.35);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --sidebar-width: 262px;
+  --sidebar-width-collapsed: 78px;
+  --topbar-height: 70px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='dark'] {
+  --bg: #0b0e1d;
+  --surface: #141830;
+  --surface-2: #181d38;
+  --surface-hover: #1d2342;
+  --border: #252b4d;
+  --border-strong: #343b66;
+
+  --text: #eceefb;
+  --text-muted: #9aa1c9;
+  --text-faint: #6c73a0;
+
+  --primary: #818cf8;
+  --primary-strong: #6d78f3;
+  --primary-soft: #232a57;
+  --accent: #c084fc;
+  --brand-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #a855f7 100%);
+
+  --success: #34d399;
+  --success-soft: #11332b;
+  --warning: #fbbf24;
+  --warning-soft: #3a2c10;
+  --danger: #f87171;
+  --danger-soft: #3d1b24;
+  --info: #38bdf8;
+  --info-soft: #11303f;
+  --violet-soft: #2c2050;
+
+  --chart-1: #818cf8;
+  --chart-2: #38bdf8;
+  --chart-3: #34d399;
+  --chart-4: #fbbf24;
+  --chart-5: #f472b6;
+  --chart-6: #a78bfa;
+  --chart-muted: #4a517e;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 22px 56px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 8px 28px rgba(99, 102, 241, 0.45);
+
+  color-scheme: dark;
+}
